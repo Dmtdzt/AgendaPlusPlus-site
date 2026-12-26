@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFC94D">
+<!-- Pas de manifeste : l'icône de l'écran d'accueil garde ainsi l'adresse complète, avec l'espace famille. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Famille">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<title>AgendaPlusPlus, espace famille</title>
+<link rel="stylesheet" href="famille.css">
+</head>
+<body>
+<header>
+  <h1 id="titre">Envoyer des nouvelles</h1>
+  <button id="signature" class="lien" hidden></button>
+</header>
+
+<main>
+  <p id="avis" role="status" hidden></p>
+
+  <section id="ecran-connexion" hidden>
+    <p id="connexion-texte"></p>
+    <ol id="connexion-etapes"></ol>
+    <button id="connecter" class="principal"></button>
+    <p class="petit">La page n'aura accès qu'aux dossiers que vous choisirez, jamais au reste de votre Drive. <a href="../confidentialite.html">Confidentialité</a></p>
+  </section>
+
+  <section id="ecran-accueil" hidden>
+    <div id="tuiles">
+      <button id="coeur" class="tuile rose" data-type="MESSAGES"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.5 16 2.5 12.6 2.5 8.7A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9.5 1.7c0 3.9-3 7.3-9.5 11.8z"/></svg>Envoyer un cœur</button>
+      <button id="message" class="tuile bleu" data-type="MESSAGES"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v13H3zM3 6.5l9 6.5 9-6.5"/></svg>Écrire un message</button>
+      <button id="photo" class="tuile vert" data-type="PHOTOS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4.5 4.5L16 12l5 4.5M14.1 8.8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z"/></svg>Envoyer une photo</button>
+      <button id="video" class="tuile violet" data-type="VIDEOS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10.5l6-3.5v10l-6-3.5z"/></svg>Envoyer une vidéo</button>
+      <button id="blague" class="tuile brun" data-type="BLAGUES"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM7.5 13.5c1 2.5 2.6 3.5 4.5 3.5s3.5-1 4.5-3.5zM8.5 8.5v1M15.5 8.5v1"/></svg>Envoyer une blague</button>
+    </div>
+    <input id="fichier-photo" type="file" accept="image/*" hidden>
+    <input id="fichier-video" type="file" accept="video/*" hidden>
+
+    <div id="attente" class="carte" hidden>
+      <p id="attente-texte"></p>
+      <progress id="attente-barre" max="1" hidden></progress>
+      <button id="attente-reessayer" class="secondaire" hidden>Réessayer</button>
+      <button id="attente-abandonner" class="lien" hidden>Abandonner cet envoi</button>
+    </div>
+
+    <h2>Mes envois</h2>
+    <ul id="envois"></ul>
+    <button id="plus" class="secondaire" hidden>Voir des envois plus anciens</button>
+
+    <footer>
+      <button id="partager" class="lien">Inviter un proche sur iPhone</button>
+      <button id="deconnecter" class="lien">Se déconnecter</button>
+    </footer>
+  </section>
+</main>
+
+<dialog id="dialogue">
+  <form method="dialog">
+    <h2 id="dialogue-titre"></h2>
+    <p id="dialogue-texte" hidden></p>
+    <img id="dialogue-image" alt="Photo choisie" hidden>
+    <textarea id="dialogue-saisie" rows="4" maxlength="2000" hidden></textarea>
+    <input id="dialogue-champ" type="text" maxlength="30" autocomplete="given-name" hidden>
+    <div class="actions">
+      <button id="dialogue-non" type="button" class="secondaire">Annuler</button>
+      <button id="dialogue-oui" type="button" class="principal"></button>
+    </div>
+  </form>
+</dialog>
+<noscript>Cette page a besoin de JavaScript.</noscript>
+<script type="module" src="famille.js"></script>
+</body>
+</html>
