@@ -148,7 +148,7 @@ async function envoyer(envoi, confirmation) {
     await file.ajouter(envoi);
   } catch (e) {
     console.warn('Envoi impossible à garder', e);
-    return avis("L'iPhone n'a pas pu préparer cet envoi. Vérifiez qu'il reste de la place, puis réessayez.", true);
+    return avis("L'appareil n'a pas pu préparer cet envoi. Vérifiez qu'il reste de la place, puis réessayez.", true);
   }
   avis('');
   await traiter(confirmation);
@@ -319,8 +319,8 @@ $('attente-abandonner').onclick = async () => {
 
 $('partager').onclick = async () => {
   const suite = await demander({
-    titre: 'Inviter un proche sur iPhone',
-    texte: "Invitez d'abord cette personne depuis l'appli Android, avec son adresse Google. Envoyez-lui ensuite ce lien : seul, il ne donne accès à rien.",
+    titre: 'Inviter un proche',
+    texte: "Invitez d'abord cette personne depuis l'appli Android, avec son adresse Google. Envoyez-lui ensuite ce lien, pour iPhone ou ordinateur : seul, il ne donne accès à rien.",
     oui: 'Envoyer le lien',
   });
   if (!suite) return;
@@ -335,7 +335,7 @@ $('partager').onclick = async () => {
 
 $('deconnecter').onclick = async () => {
   const reste = await file.nombre();
-  if (!await demander({ titre: 'Se déconnecter ?', texte: reste ? "Les envois en attente sur cet iPhone seront perdus." : '', oui: 'Se déconnecter' })) return;
+  if (!await demander({ titre: 'Se déconnecter ?', texte: reste ? "Les envois en attente sur cet appareil seront perdus." : '', oui: 'Se déconnecter' })) return;
   await file.vider();
   google.oublierJeton();
   for (const cle of ['compte', 'signature']) memoire.oublier(cle);

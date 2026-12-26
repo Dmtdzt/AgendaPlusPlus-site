@@ -29,7 +29,7 @@ export function envoiPhoto(auteur, contenu, date = new Date()) {
 
 export function envoiVideo(auteur, fichier, date = new Date()) {
   const mime = fichier.type.startsWith('video/') ? fichier.type : 'video/mp4';
-  const extension = mime === 'video/quicktime' ? 'mov' : 'mp4';
+  const extension = { 'video/quicktime': 'mov', 'video/webm': 'webm' }[mime] ?? 'mp4';
   return { type: 'VIDEOS', nom: `video-${date.getTime()}-${auteurFichier(auteur)}.${extension}`, mime, contenu: fichier };
 }
 

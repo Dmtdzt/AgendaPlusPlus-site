@@ -46,3 +46,19 @@ dialog img{display:block;max-width:100%;max-height:48vh;margin:0 auto 1rem;borde
 textarea,input[type=text]{width:100%;padding:.8rem;border:2px solid #7a6d8c;border-radius:14px;background:#fff}
 .actions{display:flex;gap:.7rem;margin-top:1rem}
 .actions button{flex:1}
+@media (hover:hover){
+  .tuile:hover,.principal:hover{filter:brightness(1.12)}
+  .secondaire:hover{background:var(--page)}
+  .lien:hover,#envois button:hover{text-decoration-thickness:2px}
+}
+/* Ordinateur : les boutons à gauche, « Mes envois » à droite. */
+@media (min-width:56rem){
+  header{padding:1.6rem 2rem 1.4rem}
+  h1{font-size:2.1rem}
+  main{max-width:68rem;padding:2rem}
+  #ecran-connexion,#avis{max-width:34rem;margin-left:auto;margin-right:auto}
+  #ecran-accueil{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:2.5rem;align-items:start}
+  #tuiles,#attente,footer{grid-column:1}
+  #mes-envois{grid-column:2;grid-row:1/span 3}
+  #mes-envois h2{margin-top:0}
+}
